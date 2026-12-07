@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Integra Distribuição — Processo Logístico: Caso 1. Apresentação interativa de portfólio administrativo com navegação por scroll: entrega urgente de carga hospitalar de Belo Horizonte a São Paulo.">
+<meta name="theme-color" content="#001F49">
+<title>Integra Distribuição · Processo Logístico: Caso 1 — Portfólio Administrativo</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<p class="sr-only" aria-live="polite" id="live"></p>
+
+<!-- ======================= LOADER ======================= -->
+<div id="loader" role="status" aria-label="Carregando apresentação">
+  <div class="loader__inner">
+    <div class="mark mark--lg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="loader__brand">INTEGRA DISTRIBUIÇÃO</p>
+    <div class="loader__bar"><span id="loaderFill"></span></div>
+    <p class="loader__hint">Processo logístico · Caso 1</p>
+  </div>
+</div>
+
+<!-- ================== SVG ICON SPRITE ================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="i-doc"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></g>
+    <g id="i-box"><path d="M21 8.5v7a1.5 1.5 0 0 1-.8 1.3l-7 3.8a1.5 1.5 0 0 1-1.4 0l-7-3.8A1.5 1.5 0 0 1 3 15.5v-7"/><path d="M3.4 7.3 11.2 3a1.5 1.5 0 0 1 1.6 0l7.8 4.3"/><path d="M12 21V11.6"/><path d="M7.5 5.2l8.4 4.6"/></g>
+    <g id="i-truck"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H14v10H4.5A1.5 1.5 0 0 1 3 14.5z"/><path d="M14 9h3.8a2 2 0 0 1 1.7 1l1.5 2.6V16h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/><path d="M8.8 17.5h6.4M3 17.5h1.2M19 17.5h1.5"/></g>
+    <g id="i-tower"><path d="M9 21l1.4-9h3.2L15 21"/><path d="M10.2 12h3.6l-.6-4h-2.4z"/><path d="M12 8V4"/><path d="M8.4 5.2a5 5 0 0 1 7.2 0"/><path d="M6.2 3a8 8 0 0 1 11.6 0"/></g>
+    <g id="i-plane"><path d="M21 15.5 3 20.2l3.4-6.6L3 8.6l18-2.4z" transform="rotate(-8 12 12)"/><path d="M8.2 12.9 21 5.6" transform="rotate(-8 12 12)"/></g>
+    <g id="i-hospital"><path d="M4 21V6.5L12 3l8 3.5V21"/><path d="M2.5 21h19"/><path d="M12 8.6v5.2M9.4 11.2h5.2"/><path d="M9 21v-4h6v4"/></g>
+    <g id="i-checkdoc"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m8.6 14.4 2.2 2.2 4.6-4.6"/></g>
+    <g id="i-shield"><path d="M12 3 5 5.8v5.4c0 4.3 2.9 8.1 7 9.3 4.1-1.2 7-5 7-9.3V5.8z"/><path d="m9 12 2.2 2.2 4.4-4.4"/></g>
+    <g id="i-pin"><path d="M12 21s6.5-5.7 6.5-10.4A6.5 6.5 0 0 0 5.5 10.6C5.5 15.3 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.4"/></g>
+    <g id="i-archive"><path d="M3.5 7.5h17v3.2h-17z"/><path d="M5 10.7V20h14v-9.3"/><path d="M9.6 14.4h4.8"/><path d="M10 3.5h4v4h-4z"/></g>
+    <g id="i-target"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1.1"/></g>
+    <g id="i-layers"><path d="m12 3.4 8.4 4.3L12 12 3.6 7.7z"/><path d="m4.4 11.6 7.6 3.9 7.6-3.9"/><path d="m4.4 15.5 7.6 3.9 7.6-3.9"/></g>
+    <g id="i-gauge"><path d="M4.6 17.4a8.4 8.4 0 1 1 14.8 0"/><path d="m12 13.4 4-4"/><circle cx="12" cy="13.6" r="1.4"/></g>
+    <g id="i-clock"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.2V12l3.2 2"/></g>
+    <g id="i-weight"><path d="M7 8.4h10l1.9 11.2H5.1z"/><path d="M9.4 8.4a2.6 2.6 0 0 1 5.2 0"/></g>
+    <g id="i-ruler"><path d="M4 15.6 15.6 4l4.4 4.4L8.4 20z"/><path d="m8 11.6 2 2M11 8.6l2 2M14 5.6l2 2"/></g>
+    <g id="i-cash"><rect x="3" y="6.4" width="18" height="11.2" rx="1.6"/><circle cx="12" cy="12" r="2.6"/><path d="M6.4 9.6h.01M17.6 14.4h.01"/></g>
+    <g id="i-route"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18h5.1a4.5 4.5 0 0 0 0-9H10"/></g>
+    <g id="i-arrow"><path d="M4.5 12h14"/><path d="m13 6.5 5.5 5.5L13 17.5"/></g>
+    <g id="i-chev-l"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></g>
+    <g id="i-chev-r"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></g>
+    <g id="i-menu"><path d="M4 7h16M4 12h16M4 17h16"/></g>
+    <g id="i-close"><path d="m6 6 12 12M18 6 6 18"/></g>
+    <g id="i-scroll"><rect x="8" y="3.5" width="8" height="13" rx="4"/><path d="M12 7v2.6"/></g>
+    <g id="i-sep"><path d="M12 3.5v6"/><path d="M8.6 7 12 3.5 15.4 7"/><path d="M4.5 14.5h15"/><path d="M6.5 14.5v4M11 14.5v4M15.5 14.5v4"/></g>
+    <g id="i-search"><circle cx="11" cy="11" r="6.4"/><path d="m15.8 15.8 4.2 4.2"/></g>
+    <g id="i-send"><path d="M20.6 3.4 3.6 10.2l6.6 2.8 2.8 6.6z"/><path d="M20.6 3.4 10.2 13"/></g>
+    <g id="i-flag"><path d="M6 21V4"/><path d="M6 5h10.5l-1.8 3.4L16.5 12H6"/></g>
+  </defs>
+</svg>
+
+<!-- ================== TOP BAR ================== -->
+<header class="topbar">
+  <button class="brand" data-go="0" aria-label="Ir para a capa">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand__txt">INTEGRA<strong>DISTRIBUIÇÃO</strong></span>
+  </button>
+
+  <nav class="menu" id="menu" aria-label="Navegação da apresentação">
+    <ul>
+      <li><button data-go="0"><i>01</i>Capa</button></li>
+      <li><button data-go="1"><i>02</i>Introdução</button></li>
+      <li><button data-go="2"><i>03</i>Objetivos</button></li>
+      <li><button data-go="3"><i>04</i>Desenvolvimento</button></li>
+      <li><button data-go="4"><i>05</i>Ferramentas</button></li>
+      <li><button data-go="5"><i>06</i>Resultados</button></li>
+    </ul>
+  </nav>
+
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+    <svg class="ico ico--menu" viewBox="0 0 24 24"><use href="#i-menu"/></svg>
+    <svg class="ico ico--close" viewBox="0 0 24 24"><use href="#i-close"/></svg>
+  </button>
+</header>
+
+<!-- ================== SIDE DOTS ================== -->
+<nav class="dots" id="dots" aria-label="Indicador de páginas">
+  <button data-go="0" aria-label="Página 1 — Capa"><span class="dots__line"></span><span class="dots__label">Capa</span></button>
+  <button data-go="1" aria-label="Página 2 — Introdução"><span class="dots__line"></span><span class="dots__label">Introdução</span></button>
+  <button data-go="2" aria-label="Página 3 — Objetivos"><span class="dots__line"></span><span class="dots__label">Objetivos</span></button>
+  <button data-go="3" aria-label="Página 4 — Desenvolvimento"><span class="dots__line"></span><span class="dots__label">Desenvolvimento</span></button>
+  <button data-go="4" aria-label="Página 5 — Ferramentas"><span class="dots__line"></span><span class="dots__label">Ferramentas</span></button>
+  <button data-go="5" aria-label="Página 6 — Resultados"><span class="dots__line"></span><span class="dots__label">Resultados</span></button>
+</nav>
+
+<!-- ================== COUNTER + PROGRESS ================== -->
+<div class="counter" aria-hidden="true">
+  <span class="counter__cur" id="cur">01</span>
+  <span class="counter__rule"><i id="counterFill"></i></span>
+  <span class="counter__tot">06</span>
+</div>
+
+<div class="pager" role="group" aria-label="Avançar ou voltar página">
+  <button id="prev" aria-label="Página anterior" disabled>
+    <svg class="ico" viewBox="0 0 24 24"><use href="#i-chev-l"/></svg>
+  </button>
+  <button id="next" aria-label="Próxima página">
+    <svg class="ico" viewBox="0 0 24 24"><use href="#i-chev-r"/></svg>
+  </button>
+</div>
+
+<div class="topprogress" aria-hidden="true"><i id="topFill"></i></div>
+
+<!-- ================== DECK ================== -->
+<main id="deck">
+
+  <!-- ---------- 01 CAPA ---------- -->
+  <section class="section s-capa" id="capa" data-theme="dark" aria-label="Página 1 — Capa" tabindex="-1">
+    <div class="bgmedia">
+      <img class="kb" src="assets/img/armazem-capa.jpg" alt="Armazém com caixas de carga empilhadas" data-par="16">
+    </div>
+    <div class="s-capa__veil"></div>
+
+    <div class="wrap s-capa__grid">
+      <div class="s-capa__panel">
+        <span class="mark mark--float" aria-hidden="true" data-par="6"><i></i><i></i><i></i></span>
+        <p class="eyebrow eyebrow--ice anim" style="--d:.05s">Processo logístico</p>
+        <h1 class="s-capa__title">
+          <span class="anim" style="--d:.15s">INTEGRA</span>
+          <span class="anim" style="--d:.28s">DISTRIBUIÇÃO</span>
+        </h1>
+        <p class="s-capa__sub anim" style="--d:.44s">PROCESSO LOGÍSTICO: CASO 1</p>
+        <p class="s-capa__lead anim" style="--d:.56s">Operação intermodal <b>rodoviária + aérea</b> de entrega urgente — Belo Horizonte (MG) <svg class="ico ico--xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg> São Paulo (SP).</p>
+        <div class="s-capa__meta anim" style="--d:.68s">
+          <span class="chip chip--ghost">Grupo 1 · Entrega urgente</span>
+          <span class="chip chip--ghost">Carga hospitalar</span>
+        </div>
+      </div>
+
+      <div class="s-capa__hint anim" style="--d:.9s">
+        <span class="s-capa__hintico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-scroll"/></svg></span>
+        <span>Role a tela para avançar</span>
+        <span class="keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd></span>
+      </div>
+    </div>
+
+    <div class="corner corner--br" aria-hidden="true"></div>
+  </section>
+
+  <!-- ---------- 02 INTRODUÇÃO ---------- -->
+  <section class="section s-intro" id="introducao" data-theme="dark" aria-label="Página 2 — Introdução" tabindex="-1">
+    <div class="wrap s-intro__grid">
+      <figure class="s-intro__photo anim anim--left" style="--d:.1s">
+        <img src="assets/img/equipe.jpg" alt="Equipe conferindo volumes em corredor de armazém" data-par="8">
+        <span class="mark mark--onphoto" aria-hidden="true"><i></i><i></i><i></i></span>
+        <figcaption>Centro de distribuição · separação e conferência</figcaption>
+      </figure>
+
+      <div class="s-intro__body">
+        <p class="eyebrow eyebrow--ice anim" style="--d:.05s">Introdução</p>
+        <h2 class="h2 h2--light anim" style="--d:.14s">Caso</h2>
+        <p class="s-intro__focus anim" style="--d:.24s">Foco do caso: prazo, segurança e valor da carga</p>
+
+        <div class="tablewrap anim" style="--d:.34s">
+          <p class="table__cap"><span>GRUPO 1</span> — ENTREGA URGENTE</p>
+          <table class="table">
+            <caption class="sr-only">Dados da operação do Grupo 1 — entrega urgente</caption>
+            <thead>
+              <tr><th scope="col">INFORMAÇÃO</th><th scope="col">DADO DA OPERAÇÃO</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Cliente</th><td>Hospital Vida+</td></tr>
+              <tr><th scope="row">Origem</th><td>Integra Distribuição — Belo Horizonte/MG</td></tr>
+              <tr><th scope="row">Destino</th><td>São Paulo/SP</td></tr>
+              <tr><th scope="row">Distância de referência</th><td>aprox. 590 km</td></tr>
+              <tr><th scope="row">Mercadoria</th><td>Equipamentos e materiais hospitalares</td></tr>
+              <tr><th scope="row">Quantidade</th><td>20 volumes</td></tr>
+              <tr><th scope="row">Peso total</th><td>360 kg</td></tr>
+              <tr><th scope="row">Dimensão de cada volume</th><td>60 cm × 40 cm × 40 cm</td></tr>
+              <tr><th scope="row">Prazo</th><td>até 24 horas</td></tr>
+              <tr><th scope="row">Valor aproximado da carga</th><td>R$ 140.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="s-intro__note anim" style="--d:.44s">Urgência com controle: mover <b>20 volumes</b> e <b>360 kg</b> de equipamentos hospitalares em até <b>24 horas</b>, sem prescindir de segurança documental.</p>
+      </div>
+    </div>
+    <div class="corner corner--tr" aria-hidden="true"></div>
+  </section>
+
+  <!-- ---------- 03 OBJETIVOS ---------- -->
+  <section class="section s-obj" id="objetivos" data-theme="light" aria-label="Página 3 — Objetivos" tabindex="-1">
+    <div class="wrap s-obj__grid">
+      <div class="s-obj__head">
+        <p class="eyebrow anim" style="--d:.05s">Objetivos do caso</p>
+        <h2 class="h2 anim" style="--d:.13s">Objetivos</h2>
+      </div>
+
+      <div class="s-obj__left">
+        <div class="goal anim anim--left" style="--d:.22s">
+          <p class="goal__label">Objetivo geral</p>
+          <p class="goal__txt">Planejar e executar a operação de <b>entrega urgente</b> da carga hospitalar de Belo Horizonte (MG) até São Paulo (SP), cumprindo o prazo de <b>até 24 horas</b> com segurança e preservação do <b>valor da carga</b>.</p>
+        </div>
+
+        <p class="sublabel anim" style="--d:.3s">Objetivos específicos</p>
+        <ol class="goals">
+          <li class="anim" style="--d:.36s"><i>01</i><span>Definir o modal adequado às características da carga: <b>20 volumes</b>, <b>360 kg</b> e dimensão de <b>60 × 40 × 40 cm</b>.</span></li>
+          <li class="anim" style="--d:.44s"><i>02</i><span>Organizar o fluxo <b>do pedido à entrega</b> em etapas claras, com responsável definido em cada fase.</span></li>
+          <li class="anim" style="--d:.52s"><i>03</i><span>Assegurar a documentação e a liberação da carga: <b>NF-e</b>, <b>CT-e</b>, <b>MDF-e</b> e dados da carga.</span></li>
+          <li class="anim" style="--d:.6s"><i>04</i><span>Acompanhar o status da carga até a entrega, com <b>rastreamento</b> e <b>comprovante (POD)</b>.</span></li>
+        </ol>
+      </div>
+
+      <div class="s-obj__hero anim anim--right" style="--d:.3s">
+        <div class="hero__sky">
+          <img class="hero__plane" src="assets/img/aviao-carga.png" alt="Avião cargueiro de pequeno porte" data-par="12">
+          <svg class="hero__route" viewBox="0 0 340 90" aria-hidden="true" data-par="5">
+            <path d="M28 66 C 110 8, 230 8, 312 60" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+            <circle cx="28" cy="66" r="5" fill="currentColor"/>
+            <circle cx="312" cy="60" r="5" fill="currentColor"/>
+          </svg>
+          <span class="hero__pin hero__pin--a">Belo Horizonte</span>
+          <span class="hero__pin hero__pin--b">São Paulo</span>
+        </div>
+        <div class="hero__foot">
+          <p class="hero__kicker">Operação intermodal</p>
+          <p class="hero__script">Rodoviário + Aéreo</p>
+        </div>
+        <div class="hero__facts">
+          <span><svg class="ico" viewBox="0 0 24 24"><use href="#i-clock"/></svg> até 24 h</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><use href="#i-pin"/></svg> aprox. 590 km</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><use href="#i-box"/></svg> 20 volumes</span>
+        </div>
+      </div>
+
+      <ul class="s-obj__comp">
+        <li class="anim" style="--d:.5s">
+          <span class="comp__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-target"/></svg></span>
+          <div><b>Planejamento</b><p>Prazo, modal e rota definidos antes da coleta.</p></div>
+        </li>
+        <li class="anim" style="--d:.58s">
+          <span class="comp__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-layers"/></svg></span>
+          <div><b>Organização</b><p>Separar e conferir os 20 volumes em pellets.</p></div>
+        </li>
+        <li class="anim" style="--d:.66s">
+          <span class="comp__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-shield"/></svg></span>
+          <div><b>Controle</b><p>Documentação, rastreamento e status da carga.</p></div>
+        </li>
+        <li class="anim" style="--d:.74s">
+          <span class="comp__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-gauge"/></svg></span>
+          <div><b>Decisão</b><p>Escolha do transporte intermodal rodoviário + aéreo.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ---------- 04 DESENVOLVIMENTO ---------- -->
+  <section class="section s-dev" id="desenvolvimento" data-theme="light" aria-label="Página 4 — Desenvolvimento" tabindex="-1">
+    <div class="wrap">
+      <header class="s-dev__head">
+        <div>
+          <p class="eyebrow anim" style="--d:.05s">Logística e transporte</p>
+          <h2 class="h2 anim" style="--d:.13s">Desenvolvimento</h2>
+          <p class="s-dev__sub anim" style="--d:.2s">Rota e fluxo da operação — <b>do pedido à entrega</b>: Belo Horizonte / São Paulo</p>
+        </div>
+        <figure class="s-dev__banner anim anim--right" style="--d:.24s">
+          <img src="assets/img/ceu-aviao.jpg" alt="Avião em voo no céu" data-par="7">
+          <figcaption>Agilidade, segurança e eficiência em todas as etapas.</figcaption>
+        </figure>
+      </header>
+
+      <ol class="steps">
+        <li class="step anim" style="--d:.3s">
+          <span class="step__n">01</span>
+          <span class="step__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-doc"/></svg></span>
+          <h3>Pedido</h3>
+          <p>Recebimento do pedido do Hospital Vida+ Distribuição, com todas as informações da carga: quantidade, peso, volume, valor e prazo.</p>
+          <span class="step__tag">Hospital / Operação</span>
+        </li>
+        <li class="step anim" style="--d:.36s">
+          <span class="step__n">02</span>
+          <span class="step__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-sep"/></svg></span>
+          <h3>Separação e conferência</h3>
+          <p>Os 20 volumes são separados, conferidos, embalados e organizados em pellets adequados para o transporte aéreo, com identificação e proteção da carga.</p>
+          <span class="step__tag">Centro de distribuição</span>
+        </li>
+        <li class="step anim" style="--d:.42s">
+          <span class="step__n">03</span>
+          <span class="step__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-truck"/></svg></span>
+          <h3>Coleta em Belo Horizonte</h3>
+          <p>O veículo rodoviário realiza a coleta da carga e a transporta até o Aeroporto Internacional de Confins (CNF).</p>
+          <span class="step__tag">Rodoviário · BH → CNF</span>
+        </li>
+        <li class="step anim" style="--d:.48s">
+          <span class="step__n">04</span>
+          <span class="step__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-tower"/></svg></span>
+          <h3>Procedimentos no aeroporto</h3>
+          <p>A carga passa por conferência, documentação e segurança, e é preparada para o embarque no voo.</p>
+          <span class="step__tag">Aeroporto de Confins (CNF)</span>
+        </li>
+        <li class="step anim" style="--d:.54s">
+          <span class="step__n">05</span>
+          <span class="step__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-plane"/></svg></span>
+          <h3>Transporte aéreo</h3>
+          <p>O avião realiza o transporte da carga do Aeroporto Internacional de Confins até o Aeroporto Internacional de São Paulo (GRU).</p>
+          <span class="step__tag">Aéreo · CNF → GRU</span>
+        </li>
+        <li class="step anim" style="--d:.6s">
+          <span class="step__n">06</span>
+          <span class="step__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-truck"/></svg></span>
+          <h3>Retirada em São Paulo</h3>
+          <p>Após o desembarque, um veículo rodoviário retira a carga no terminal de cargas e segue para o destino final.</p>
+          <span class="step__tag">Rodoviário · GRU → destino</span>
+        </li>
+        <li class="step anim" style="--d:.66s">
+          <span class="step__n">07</span>
+          <span class="step__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-hospital"/></svg></span>
+          <h3>Entrega final</h3>
+          <p>A carga é entregue no Hospital Vida+ Distribuição, em São Paulo/SP, com conferência final e comprovação de entrega.</p>
+          <span class="step__tag">Hospital / Operação</span>
+        </li>
+      </ol>
+
+      <div class="route anim" style="--d:.74s" aria-label="Rota da operação">
+        <span class="route__node"><svg class="ico" viewBox="0 0 24 24"><use href="#i-pin"/></svg>Belo Horizonte (MG)</span>
+        <span class="route__edge"><svg class="ico" viewBox="0 0 24 24"><use href="#i-truck"/></svg><i>coleta</i></span>
+        <span class="route__edge"><svg class="ico" viewBox="0 0 24 24"><use href="#i-plane"/></svg><i>CNF → GRU</i></span>
+        <span class="route__edge"><svg class="ico" viewBox="0 0 24 24"><use href="#i-truck"/></svg><i>entrega</i></span>
+        <span class="route__node"><svg class="ico" viewBox="0 0 24 24"><use href="#i-flag"/></svg>São Paulo (SP)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 05 FERRAMENTAS ---------- -->
+  <section class="section s-tools" id="ferramentas" data-theme="light" aria-label="Página 5 — Ferramentas e conhecimentos" tabindex="-1">
+    <div class="wrap s-tools__grid">
+      <header class="s-tools__head">
+        <p class="eyebrow anim" style="--d:.05s">Métodos, ferramentas e conhecimentos</p>
+        <h2 class="h2 anim" style="--d:.13s">Ferramentas e conhecimentos</h2>
+      </header>
+
+      <div class="s-tools__left">
+        <div class="inter anim anim--left" style="--d:.22s">
+          <div class="inter__banner">
+            <span class="inter__icorow" aria-hidden="true">
+              <svg class="ico" viewBox="0 0 24 24"><use href="#i-plane"/></svg>
+              <svg class="ico" viewBox="0 0 24 24"><use href="#i-truck"/></svg>
+            </span>
+            <div>
+              <p class="inter__title">OPERAÇÃO INTERMODAL</p>
+              <p class="inter__script">Rodoviário + Aéreo</p>
+            </div>
+          </div>
+          <p class="inter__txt">Utilizamos o modelo de operação intermodal, combinando os modais rodoviário e aéreo.</p>
+
+          <div class="inter__flow">
+            <figure class="veh">
+              <img src="assets/img/caminhao.jpg" alt="Caminhão 3/4 de pequeno porte" data-par="6">
+              <figcaption><b>RODOVIÁRIO</b><i>Caminhão 3/4 ou VUC (pequeno porte)</i></figcaption>
+            </figure>
+            <span class="inter__arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span>
+            <figure class="veh">
+              <img src="assets/img/cessna.jpg" alt="Avião Cessna 208 Caravan no aeroporto" data-par="6">
+              <figcaption><b>AÉREO</b><i>Cessna 208 Caravan (pequeno porte)</i></figcaption>
+            </figure>
+            <span class="inter__dest" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><use href="#i-pin"/></svg>DESTINO</span>
+          </div>
+
+          <p class="inter__why">Por que essa escolha?</p>
+          <ul class="why">
+            <li class="anim" style="--d:.4s"><svg class="ico" viewBox="0 0 24 24"><use href="#i-box"/></svg>Pequeno volume</li>
+            <li class="anim" style="--d:.46s"><svg class="ico" viewBox="0 0 24 24"><use href="#i-weight"/></svg>Carga leve</li>
+            <li class="anim" style="--d:.52s"><svg class="ico" viewBox="0 0 24 24"><use href="#i-shield"/></svg>Segurança</li>
+            <li class="anim" style="--d:.58s"><svg class="ico" viewBox="0 0 24 24"><use href="#i-gauge"/></svg>Agilidade</li>
+            <li class="anim" style="--d:.64s"><svg class="ico" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Entrega urgente</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="s-tools__right">
+        <div class="lib anim anim--right" style="--d:.3s">
+          <div class="lib__head">
+            <p class="eyebrow eyebrow--ice">Ferramentas administrativas</p>
+            <h3>Liberação e acompanhamento da carga</h3>
+          </div>
+
+          <ol class="lib__list">
+            <li class="anim" style="--d:.38s">
+              <span class="lib__n">01</span>
+              <span class="lib__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-checkdoc"/></svg></span>
+              <div><b>Conferência</b><p>Nota Fiscal (NF-e) · CT-e · MDF-e · Conhecimento / dados da carga</p></div>
+            </li>
+            <li class="anim" style="--d:.45s">
+              <span class="lib__n">02</span>
+              <span class="lib__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-send"/></svg></span>
+              <div><b>Liberação</b><p>Conferência da documentação · Autorização para saída</p></div>
+            </li>
+            <li class="anim" style="--d:.52s">
+              <span class="lib__n">03</span>
+              <span class="lib__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-pin"/></svg></span>
+              <div><b>Acompanhamento</b><p>Rastreamento da carga · Atualização do status</p></div>
+            </li>
+            <li class="anim" style="--d:.59s">
+              <span class="lib__n">04</span>
+              <span class="lib__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-box"/></svg></span>
+              <div><b>Entrega</b><p>Comprovante de entrega (POD) · Confirmação do recebimento</p></div>
+            </li>
+            <li class="anim" style="--d:.66s">
+              <span class="lib__n">05</span>
+              <span class="lib__ico"><svg class="ico" viewBox="0 0 24 24"><use href="#i-archive"/></svg></span>
+              <div><b>Finalização</b><p>Registro da entrega · Arquivamento dos documentos</p></div>
+            </li>
+          </ol>
+
+          <figure class="lib__quote anim" style="--d:.74s">
+            <img src="assets/img/carga-aeroporto.jpg" alt="Carga sendo embarcada em avião no aeroporto" data-par="6">
+            <figcaption>“Disciplina no processo, segurança no destino.”</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 06 RESULTADOS ---------- -->
+  <section class="section s-end" id="resultados" data-theme="dark" aria-label="Página 6 — Resultados e conclusão" tabindex="-1">
+    <div class="bgmedia">
+      <img class="kb" src="assets/img/armazem-fim.jpg" alt="Armazém com caixas de carga empilhadas" data-par="14">
+    </div>
+    <div class="s-end__veil"></div>
+
+    <div class="wrap s-end__grid">
+      <div class="s-end__head">
+        <p class="eyebrow eyebrow--ice anim" style="--d:.05s">Resultados e conclusão</p>
+        <h2 class="s-end__title anim" style="--d:.14s">Obrigado pela<br>atenção!</h2>
+      </div>
+
+      <ul class="stats">
+        <li class="anim" style="--d:.26s"><b><span data-count="590">0</span><small> km</small></b><i>distância de referência</i></li>
+        <li class="anim" style="--d:.33s"><b><span data-count="20">0</span></b><i>volumes transportados</i></li>
+        <li class="anim" style="--d:.4s"><b><span data-count="360">0</span><small> kg</small></b><i>peso total da carga</i></li>
+        <li class="anim" style="--d:.47s"><b>até <span data-count="24">0</span><small> h</small></b><i>prazo cumprido</i></li>
+        <li class="anim" style="--d:.54s"><b><small>R$ </small><span data-count="140000">0</span></b><i>valor aproximado da carga</i></li>
+      </ul>
+
+      <div class="s-end__cols">
+        <div class="takeaway anim" style="--d:.62s">
+          <p class="takeaway__label">O que o caso demonstrou</p>
+          <ul>
+            <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg>Agilidade + segurança + cumprimento do prazo orientaram a escolha do transporte.</li>
+            <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg>Do pedido à entrega, 7 etapas com responsável definido em cada fase.</li>
+            <li><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg>Documentação conferida (NF-e, CT-e, MDF-e) e comprovante de entrega (POD) em cada passo.</li>
+          </ul>
+        </div>
+
+        <div class="closing anim" style="--d:.7s">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <p class="closing__brand">INTEGRA DISTRIBUIÇÃO</p>
+          <p class="closing__case">Processo logístico: Caso 1 · Grupo 1 — Entrega urgente</p>
+          <div class="closing__btns">
+            <button class="btn btn--solid" data-go="0">Voltar ao início</button>
+            <button class="btn btn--ghost" data-go="3">Rever o fluxo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="corner corner--bl" aria-hidden="true"></div>
+  </section>
+
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>
